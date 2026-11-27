@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Registration</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="brand">
+                <span class="logo-mark">EH</span>
+                <span>EventHub</span>
+            </a>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="registrations.html" class="active">Register</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="registration-section" id="register">
+            <h1>Event Registration</h1>
+
+            <form id="registrationForm" onsubmit="registerParticipant(event)" novalidate>
+                <label for="fullName">Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" placeholder="Enter your name" required>
+                <small id="nameError" class="error-msg"></small>
+
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <small id="emailError" class="error-msg"></small>
+
+                <label for="mobile">Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="mobile" maxlength="10" placeholder="Enter 10 digit mobile number" required>
+                <small id="mobileError" class="error-msg"></small>
+
+                <label>Gender <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="gender" value="Male"> Male
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="Female"> Female
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="Other"> Other
+                    </label>
+                </div>
+                <small id="genderError" class="error-msg"></small>
+
+                <label for="department">Department <span class="required">*</span></label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Mechanical">Mechanical</option>
+                    <option value="Civil">Civil</option>
+                    <option value="Electrical">Electrical</option>
+                </select>
+                <small id="departmentError" class="error-msg"></small>
+
+                <label for="year">Year of Study <span class="required">*</span></label>
+                <select id="year" required>
+                    <option value="">Select Year</option>
+                    <option value="First Year">First Year</option>
+                    <option value="Second Year">Second Year</option>
+                    <option value="Third Year">Third Year</option>
+                    <option value="Fourth Year">Fourth Year</option>
+                </select>
+                <small id="yearError" class="error-msg"></small>
+
+                <label for="selectedEvent">Selected Event <span class="required">*</span></label>
+                <select id="selectedEvent" required>
+                    <option value="">Select Event</option>
+                </select>
+                <small id="eventError" class="error-msg"></small>
+
+                <label>Areas of Interest <span class="required">*</span></label>
+                <div class="interest-group">
+                    <label>
+                        <input type="checkbox" name="interest" value="Technology">
+                        Technology
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interest" value="Sports">
+                        Sports
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interest" value="Arts">
+                        Arts
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interest" value="Business">
+                        Business
+                    </label>
+                </div>
+                <small id="interestError" class="error-msg"></small>
+
+                <label for="comments">Additional Comments</label>
+                <textarea id="comments" rows="4" placeholder="Enter your comments"></textarea>
+
+                <button type="submit" class="btn submit-btn">Submit Registration</button>
+            </form>
+
+            <div id="successMessage"></div>
+        </section>
+
+        <section class="registrations-section">
+            <h2>My Registrations</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Registration ID</th>
+                            <th>Participant Name</th>
+                            <th>Email Address</th>
+                            <th>Selected Event</th>
+                            <th>Registration Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="registrationTable"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-note"></p>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Event Dashboard</h2>
+
+            <div class="dashboard-container">
+                <div class="dashboard-card">
+                    <h3>Total Events</h3>
+                    <p id="totalEvents">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Total Registrations</h3>
+                    <p id="totalRegistrations">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Technical Events</h3>
+                    <p id="technicalEvents">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Cultural Events</h3>
+                    <p id="culturalEvents">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Cancelled Registrations</h3>
+                    <p id="cancelledRegistrations">0</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="registrationDialog">
+        <div id="registrationDetails"></div>
+        <button type="button" class="btn" onclick="closeRegistrationDetails()">Close</button>
+    </dialog>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>Contact Us</h3>
+            <p>Email: events@eventhub-campus.edu | Phone: +91 98765 43210</p>
+            <p>Student Activity Center, Main Campus</p>
+
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+
+            <p class="copyright">&copy; 2026 EventHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/events.js"></script>
+    <script src="js/registration.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

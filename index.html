@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="brand">
+                <span class="logo-mark">EH</span>
+                <span>EventHub</span>
+            </a>
+
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="registrations.html">Register</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="banner">
+            <div class="banner-text">
+                <h1>Welcome to EventHub</h1>
+                <p>
+                    Discover upcoming campus events, check schedules and venues,
+                    and complete your registration online in minutes.
+                </p>
+                <a href="events.html" class="btn">Explore Events</a>
+            </div>
+            <div class="banner-image">
+                <img src="images/banner.jpg" alt="Students participating in campus events">
+            </div>
+        </section>
+
+        <section class="intro">
+            <h2>Institution Events &amp; Activities</h2>
+            <p>
+                Our institution regularly hosts technical workshops, coding competitions,
+                seminars, cultural programmes, and career development sessions for students
+                and faculty members. Browse upcoming activities below and register for the
+                events that match your interests.
+            </p>
+        </section>
+
+        <section class="events-section">
+            <h2>Upcoming Events</h2>
+            <div id="eventList" class="event-container"></div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>Contact Us</h3>
+            <p>Email: events@eventhub-campus.edu | Phone: +91 98765 43210</p>
+            <p>Student Activity Center, Main Campus</p>
+
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+
+            <p class="copyright">&copy; 2026 EventHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <dialog id="eventDialog">
+        <div id="eventDetails"></div>
+        <button type="button" class="btn" onclick="closeEventDetails()">Close</button>
+    </dialog>
+
+    <script src="js/events.js"></script>
+</body>
+</html>

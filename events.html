@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Events</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="brand">
+                <span class="logo-mark">EH</span>
+                <span>EventHub</span>
+            </a>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html" class="active">Events</a></li>
+                <li><a href="registrations.html">Register</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="events-section">
+            <h1>Explore Events</h1>
+
+            <div class="search-filter">
+                <input
+                    type="text"
+                    id="eventSearch"
+                    placeholder="Search event name..."
+                    onkeyup="filterEvents()"
+                >
+
+                <select id="categoryFilter" onchange="filterEvents()">
+                    <option value="">All Categories</option>
+                    <option value="Technical Workshop">Technical Workshop</option>
+                    <option value="Seminar">Seminar</option>
+                    <option value="Coding Competition">Coding Competition</option>
+                    <option value="Cultural Event">Cultural Event</option>
+                    <option value="Career Development">Career Development</option>
+                </select>
+            </div>
+
+            <div id="eventList" class="event-container"></div>
+            <p id="noEvents" class="empty-note"></p>
+        </section>
+    </main>
+
+    <dialog id="eventDialog">
+        <div id="eventDetails"></div>
+        <button type="button" class="btn" onclick="closeEventDetails()">Close</button>
+    </dialog>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>Contact Us</h3>
+            <p>Email: events@eventhub-campus.edu | Phone: +91 98765 43210</p>
+            <p>Student Activity Center, Main Campus</p>
+
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+
+            <p class="copyright">&copy; 2026 EventHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/events.js"></script>
+</body>
+</html>
